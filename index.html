@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edwin Gutierrez Resume</title>
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --text: #f8fafc;
+      --card: #1e293b;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: 0.3s;
+      padding: 20px;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 20px;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    section {
+      background: var(--card);
+      margin: 20px auto;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 800px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: 0.6s ease;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h1, h2 {
+      margin: 0 0 10px;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 15px;
+      background: #3b82f6;
+      color: white;
+      border-radius: 5px;
+      text-decoration: none;
+    }
+
+    .toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: var(--card);
+      border: none;
+      padding: 10px;
+      border-radius: 50%;
+      cursor: pointer;
+      color: white;
+    }
+
+    body.light {
+      --bg: #f1f5f9;
+      --text: #0f172a;
+      --card: #e2e8f0;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+<button class="toggle" onclick="toggleMode()">🌙</button>
+
+<header>
+  <h1>Edwin G. Gutierrez</h1>
+  <p>Customer Support & Operations Professional</p>
+  <a href="Edwin_Gutierrez_Resume_Updated.docx" class="btn" download>
+    Download Resume
+  </a>
+</header>
+
+<section>
+  <h2>Professional Summary</h2>
+  <p>
+    Customer support and operations professional with 10+ years of experience
+    managing high-volume interactions, resolving complex issues, and improving
+    customer satisfaction.
+  </p>
+</section>
+
+<section>
+  <h2>Core Skills</h2>
+  <ul>
+    <li>Zendesk (CRM & Ticketing Systems)</li>
+    <li>Customer Support (Phone, Chat, Email)</li>
+    <li>Escalation Resolution</li>
+    <li>Project Coordination</li>
+    <li>Team Leadership</li>
+    <li>Bilingual Support (English / Spanish)</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Professional Experience</h2>
+  <ul>
+    <li><strong>Freedom Forever</strong> — Asset Control Specialist (2023–Present)</li>
+    <li><strong>Homesite Insurance</strong> — Sales Agent (2020–2022)</li>
+    <li><strong>State Farm</strong> — Agent / Team Leader (2016–2020)</li>
+    <li><strong>Sutherland Global Services</strong> — Team Manager (2016)</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Licenses</h2>
+  <ul>
+    <li>Property & Casualty Insurance License</li>
+    <li>Life & Health Insurance License</li>
+  </ul>
+</section>
+
+<script>
+function toggleMode() {
+  document.body.classList.toggle('light');
+}
+
+const sections = document.querySelectorAll('section');
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+});
+
+sections.forEach(section => observer.observe(section));
+</script>
+
+</body>
+</html>
